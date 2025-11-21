@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | Enarmous</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/account.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Main layout styles */
+        .account-section {
+            display: flex;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+        
+        /* Sidebar styles */
+        .account-sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #2c3e50, #4a6fa5);
+            color: white;
+            padding: 2rem 1rem;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        
+        .account-sidebar-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 0 0.5rem;
+        }
+        
+        .account-sidebar-header img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        .account-sidebar-header h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .account-sidebar-header p {
+            margin: 0;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        .sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar-nav li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sidebar-nav a:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .sidebar-nav a.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar-nav a.active:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: white;
+        }
+        
+        .sidebar-nav i {
+            margin-right: 1rem;
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .sidebar-nav .badge {
+            margin-left: auto;
+            background: rgba(255,255,255,0.2);
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+        }
+        
+        .account-content {
+            flex: 1;
+            padding: 2rem 3rem;
+            background: #f8f9fa;
+        }
+        
+        /* Dashboard styles */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .dashboard-card:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #4a6fa5, #6a8fc7);
+        }
+        
+        /* Section styles */
+        .account-section-container {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .account-section-container:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .account-section-container h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+        
+        .account-section-container h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #4a6fa5, #6a8fc7);
+            border-radius: 3px;
+        }
+        
+        .account-section-container h2 i {
+            margin-right: 0.8rem;
+            color: #4a6fa5;
+        }
+        
+        /* Image upload styles */
+        .profile-image {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 1.5rem;
+            border: 4px solid white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+        
+        .profile-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+        
+        #profile-pic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .file-upload {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            text-align: center;
+            padding: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .file-upload:hover {
+            background: rgba(0,0,0,0.8);
+        }
+        
+        .file-upload-input {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+        }
+        
+        /* Button styles */
+        .btn {
+            display: inline-block;
+            padding: 0.7rem 1.5rem;
+            background: linear-gradient(135deg, #4a6fa5, #6a8fc7);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, #3a5a80, #4a6fa5);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #4a6fa5;
+            color: #4a6fa5;
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(74, 111, 165, 0.1);
+            color: #4a6fa5;
+        }
+        
+        /* Progress bar styles */
+        .measurements-progress {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: linear-gradient(90deg, #4a6fa5, #6a8fc7);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-bar:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                            transparent, 
+                            rgba(255,255,255,0.4), 
+                            transparent);
+            animation: progressAnimation 2s infinite linear;
+        }
+        
+        @keyframes progressAnimation {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        .measurements-progress span {
+            position: absolute;
+            right: 0;
+            top: -25px;
+            font-size: 0.9rem;
+            color: #4a6fa5;
+            font-weight: 600;
+        }
+        
+        /* Address card styles */
+        .address-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .address-card:hover {
+            border-color: #4a6fa5;
+            box-shadow: 0 5px 15px rgba(74, 111, 165, 0.1);
+        }
+        
+        .address-card.active {
+            border: 2px solid #4a6fa5;
+            background: rgba(74, 111, 165, 0.03);
+        }
+        
+        .address-default {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #4a6fa5;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 0 8px 0 8px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            animation: slideDown 0.4s ease;
+        }
+        
+        @keyframes slideDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #888;
+            transition: all 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            color: #333;
+            transform: rotate(90deg);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .account-section {
+                flex-direction: column;
+            }
+            
+            .account-sidebar {
+                width: 100%;
+                padding: 1rem;
+            }
+            
+            .sidebar-nav {
+                display: flex;
+                overflow-x: auto;
+                padding-bottom: 1rem;
+            }
+            
+            .sidebar-nav li {
+                margin-bottom: 0;
+                margin-right: 0.5rem;
+                flex-shrink: 0;
+            }
+            
+            .sidebar-nav a {
+                padding: 0.6rem 1rem;
+            }
+            
+            .account-content {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .account-section-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-bg">
+        <header>
+            <h1 class="logo">ENARMOUS</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="design.html" class="nav-link">Design</a></li>
+                    <li><a href="tailor.html" class="nav-link">Tailors</a></li>
+                    <li><a href="account.html" class="nav-link active">Account</a></li>
+                    <li><a href="cart.html" class="nav-link cart-link"><i class="fas fa-shopping-cart"></i> <span class="cart-count">0</span></a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="account-section">
+                <!-- Sidebar Navigation -->
+                <div class="account-sidebar">
+                    <div class="account-sidebar-header">
+                        <img src="images/zyan malik.jpg" alt="Profile">
+                        <div>
+                            <h3 id="sidebar-username">Aathil Ahmed</h3>
+                            <p id="sidebar-email">ahmedaathil276@example.com</p>
+                        </div>
+                    </div>
+                    
+                    <ul class="sidebar-nav">
+                        <li>
+                            <a href="#dashboard" class="active" id="dashboard-link">
+                                <i class="fas fa-tachometer-alt"></i>
+                                Dashboard
+                                <span class="badge">New</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#measurements" id="measurements-link">
+                                <i class="fas fa-ruler-combined"></i>
+                                Measurements
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#addresses" id="addresses-link">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Addresses
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#settings" id="settings-link">
+                                <i class="fas fa-cog"></i>
+                                Settings
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" id="sidebar-logout-btn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="account-content">
+                    <!-- Dashboard Section -->
+                    <div id="dashboard" class="account-tab active">
+                        <div class="account-profile">
+                            <div class="profile-image">
+                                <img src="images/zyan malik.jpg" alt="Profile" id="profile-pic">
+                                <div class="file-upload">
+                                    <span>Change Photo</span>
+                                    <input type="file" id="file-upload-input" class="file-upload-input" accept="image/*">
+                                </div>
+                            </div>
+                            <h2 id="username">Aathil Ahmed</h2>
+                            <p id="user-email">ahmedaathil276@example.com</p>
+                        </div>
+                        
+                        <h2>Welcome Back, <span id="greeting-name">Aathil</span>!</h2>
+                        <p class="welcome-message">Your fashion journey continues. Here's what you've been working on.</p>
+                        
+                        <div class="dashboard-grid">
+                            <div class="dashboard-card">
+                                <h3>Your Style Profile</h3>
+                                <div class="style-profile">
+                                    <div class="style-attribute">
+                                        <span class="style-label">Preferred Style:</span>
+                                        <span class="style-value">Modern Classic</span>
+                                    </div>
+                                    <div class="style-attribute">
+                                        <span class="style-label">Favorite Colors:</span>
+                                        <span class="style-value">Navy, Charcoal, Burgundy</span>
+                                    </div>
+                                    <div class="style-attribute">
+                                        <span class="style-label">Fit Preference:</span>
+                                        <span class="style-value">Slim Fit</span>
+                                    </div>
+                                </div>
+                                <a href="#settings" class="btn btn-outline">Update Profile</a>
+                            </div>
+                            
+                            <div class="dashboard-card">
+                                <h3>Saved Designs</h3>
+                                <div class="saved-designs">
+                                    <div class="design-item">
+                                        <img src="images/perfect_stitch.jpg" alt="Design">
+                                        <h4>Summer Linen Shirt</h4>
+                                        <div class="design-meta">
+                                            <span><i class="fas fa-calendar-alt"></i> Last edited: 2 days ago</span>
+                                        </div>
+                                        <button class="btn btn-outline">Continue Designing</button>
+                                    </div>
+                                </div>
+                                <a href="#designs" class="btn">View All Designs</a>
+                            </div>
+                            
+                            <div class="dashboard-card">
+                                <h3>Design Inspiration</h3>
+                                <div class="inspiration-grid">
+                                    <div class="inspiration-item">
+                                        <img src="images/summer.jpg" alt="Inspiration">
+                                        <button class="btn btn-outline">Get Inspired</button>
+                                    </div>
+                                </div>
+                                <a href="design.html" class="btn">Start New Design</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Measurements Section -->
+                    <div id="measurements" class="account-section-container" style="display: none;">
+                        <h2><i class="fas fa-ruler-combined"></i> Your Measurements</h2>
+                        <div class="measurements-progress">
+                            <div class="progress-bar" style="width: 85%"></div>
+                            <span>85% complete</span>
+                        </div>
+                        
+                        <div class="measurements-container">
+                            <div class="measurements-grid">
+                                <div class="measurement-group">
+                                    <h3>Upper Body</h3>
+                                    <div class="measurement-item">
+                                        <label>Chest</label>
+                                        <input type="text" value="38 in">
+                                    </div>
+                                    <div class="measurement-item">
+                                        <label>Shoulder Width</label>
+                                        <input type="text" value="18 in">
+                                    </div>
+                                    <div class="measurement-item">
+                                        <label>Sleeve Length</label>
+                                        <input type="text" value="25 in">
+                                    </div>
+                                </div>
+                                
+                                <div class="measurement-group">
+                                    <h3>Lower Body</h3>
+                                    <div class="measurement-item">
+                                        <label>Waist</label>
+                                        <input type="text" value="32 in">
+                                    </div>
+                                    <div class="measurement-item">
+                                        <label>Hips</label>
+                                        <input type="text" value="36 in">
+                                    </div>
+                                    <div class="measurement-item">
+                                        <label>Inseam</label>
+                                        <input type="text" value="32 in">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="measurements-actions">
+                                <button class="btn">Save Measurements</button>
+                                <button class="btn btn-outline">Request Tailor Assistance</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Addresses Section -->
+                    <div id="addresses" class="account-section-container" style="display: none;">
+                        <div class="addresses-header">
+                            <h2><i class="fas fa-map-marker-alt"></i> Your Addresses</h2>
+                            <button class="btn" id="add-address-btn"><i class="fas fa-plus"></i> Add New Address</button>
+                        </div>
+                        
+                        <div class="addresses-grid">
+                            <div class="address-card active">
+                                <div class="address-default">Default</div>
+                                <h3>Home</h3>
+                                <p>123 Fashion Street</p>
+                                <p>Suite 456</p>
+                                <p>Mattu Thavani,1114/5c-1</p>
+                                <p>Madurai</p>
+                                <div class="address-actions">
+                                    <button class="btn btn-outline">Edit</button>
+                                    <button class="btn btn-outline">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Account Settings Section -->
+                    <div id="settings" class="account-section-container" style="display: none;">
+                        <h2><i class="fas fa-cog"></i> Account Settings</h2>
+                        <form class="account-form" id="account-settings-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="first-name">First Name</label>
+                                    <input type="text" id="first-name" value="Aathil" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="last-name">Last Name</label>
+                                    <input type="text" id="last-name" value="Ahmed" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" value="ahmedaathil276@example.com" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" value="+1 (555) 123-4567">
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Logout Section -->
+                    <div class="account-section-container" id="logout-section" style="display: none;">
+                        <h2><i class="fas fa-sign-out-alt"></i> Account Actions</h2>
+                        <button class="btn btn-outline" id="logout-btn">Log Out</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>ENARMOUS</h2>
+                    <p>Custom Fashion Design</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h3>Shop</h3>
+                        <a href="design.html">Custom Design</a>
+                        <a href="#">Ready-to-Wear</a>
+                        <a href="#">Collections</a>
+                    </div>
+                    <div class="link-group">
+                        <h3>Support</h3>
+                        <a href="#">Help Center</a>
+                        <a href="#">Size Guide</a>
+                        <a href="#">Contact Us</a>
+                    </div>
+                    <div class="link-group">
+                        <h3>Company</h3>
+                        <a href="#">About Us</a>
+                        <a href="#">Careers</a>
+                        <a href="#">Blog</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Enarmous. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Add Address Modal -->
+    <div class="modal" id="address-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Add New Address</h2>
+            <form class="address-form">
+                <div class="form-group">
+                    <label for="address-name">Address Name</label>
+                    <input type="text" id="address-name" placeholder="Home, Office, etc.">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="first-name">First Name</label>
+                        <input type="text" id="first-name">
+                    </div>
+                    <div class="form-group">
+                        <label for="last-name">Last Name</label>
+                        <input type="text" id="last-name">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="address-line1">Address Line 1</label>
+                    <input type="text" id="address-line1">
+                </div>
+                <div class="form-group">
+                    <label for="address-line2">Address Line 2 (Optional)</label>
+                    <input type="text" id="address-line2">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city">
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State/Province</label>
+                        <input type="text" id="state">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="zip">ZIP/Postal Code</label>
+                        <input type="text" id="zip">
+                    </div>
+                    <div class="form-group">
+                        <label for="country">City</label>
+                        <select id="country">
+                            <option value="VNR">Virudhunagar</option>
+                            <option value="MAD">Madurai</option>
+                            <option value="TD">Tindugal</option>
+                            <option value="TEN">Tenkasi</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone">
+                </div>
+                <div class="form-checkbox">
+                    <input type="checkbox" id="default-address">
+                    <label for="default-address">Set as default address</label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn">Save Address</button>
+                    <button type="button" class="btn btn-outline cancel-address">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div class="modal" id="logout-modal">
+        <div class="modal-content">
+            <h2>Ready to Leave?</h2>
+            <p>Are you sure you want to log out of your account?</p>
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="cancel-logout">Cancel</button>
+                <button class="btn" id="confirm-logout">Log Out</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Profile picture upload
+            const fileUploadInput = document.getElementById('file-upload-input');
+            if (fileUploadInput) {
+                fileUploadInput.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        if (file.size > 2 * 1024 * 1024) { // 2MB limit
+                            alert('Please select an image smaller than 2MB');
+                            return;
+                        }
+                        
+                        const reader = new FileReader();
+                        reader.onload = function(event) {
+                            document.getElementById('profile-pic').src = event.target.result;
+                            document.querySelector('.account-sidebar-header img').src = event.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+            
+            // Address modal
+            const addAddressBtn = document.getElementById('add-address-btn');
+            const addressModal = document.getElementById('address-modal');
+            
+            if (addAddressBtn && addressModal) {
+                addAddressBtn.addEventListener('click', function() {
+                    addressModal.style.display = 'block';
+                });
+            }
+            
+            // Logout functionality
+            const logoutBtns = [document.getElementById('logout-btn'), document.getElementById('sidebar-logout-btn')];
+            const logoutModal = document.getElementById('logout-modal');
+            const cancelLogout = document.getElementById('cancel-logout');
+            const confirmLogout = document.getElementById('confirm-logout');
+            
+            logoutBtns.forEach(btn => {
+                if (btn) {
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        logoutModal.style.display = 'block';
+                    });
+                }
+            });
+            
+            if (cancelLogout && confirmLogout) {
+                cancelLogout.addEventListener('click', function() {
+                    logoutModal.style.display = 'none';
+                });
+                
+                confirmLogout.addEventListener('click', function() {
+                    // In a real app, this would log the user out and redirect
+                    alert('You have been logged out successfully!');
+                    window.location.href = 'index.html';
+                });
+            }
+            
+            // Close modals
+            const closeButtons = document.querySelectorAll('.close-modal, .cancel-address');
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        modal.style.display = 'none';
+                    });
+                });
+            });
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    e.target.style.display = 'none';
+                }
+            });
+            
+            // Personalized greeting
+            const greetingName = document.getElementById('greeting-name');
+            const hour = new Date().getHours();
+            let greeting;
+            
+            if (hour < 12) {
+                greeting = 'Good morning';
+            } else if (hour < 18) {
+                greeting = 'Good afternoon';
+            } else {
+                greeting = 'Good evening';
+            }
+            
+            if (greetingName) {
+                greetingName.textContent = greeting + ', ' + greetingName.textContent;
+            }
+            
+            // Form submission
+            const accountForm = document.getElementById('account-settings-form');
+            if (accountForm) {
+                accountForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const firstName = document.getElementById('first-name').value;
+                    const lastName = document.getElementById('last-name').value;
+                    document.getElementById('username').textContent = `${firstName} ${lastName}`;
+                    document.getElementById('greeting-name').textContent = firstName;
+                    document.getElementById('sidebar-username').textContent = `${firstName} ${lastName}`;
+                    alert('Account settings saved successfully!');
+                });
+            }
+            
+            // Sidebar navigation
+            const navLinks = document.querySelectorAll('.sidebar-nav a');
+            const sections = {
+                'dashboard-link': 'dashboard',
+                'measurements-link': 'measurements',
+                'addresses-link': 'addresses',
+                'settings-link': 'settings',
+                'sidebar-logout-btn': 'logout-section'
+            };
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links
+                    navLinks.forEach(navLink => {
+                        navLink.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Hide all sections
+                    document.querySelectorAll('.account-section-container, .account-tab').forEach(section => {
+                        section.style.display = 'none';
+                    });
+                    
+                    // Show the selected section
+                    const sectionId = sections[this.id];
+                    if (sectionId) {
+                        document.getElementById(sectionId).style.display = 'block';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
